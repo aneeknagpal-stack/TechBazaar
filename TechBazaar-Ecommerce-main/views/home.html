@@ -1,0 +1,81 @@
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Latest Tech, Best Prices</h1>
+        <p>Discover the newest gadgets and electronics at unbeatable prices. Free shipping on orders above ₹999.</p>
+        <a href="#!/shop" class="btn btn-primary btn-lg">Shop Now</a>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="grid-4">
+            <a href="#!/shop/{{cat}}" class="category-card" ng-repeat="cat in categories">
+                <span class="category-icon">{{categoryIcons[cat]}}</span>
+                <h3>{{cat}}</h3>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="section section-gray">
+    <div class="container">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="grid-3">
+            <div class="product-card" ng-repeat="product in featuredProducts">
+                <a href="#!/product/{{product.id}}" class="product-card-image">
+                    <img ng-src="{{product.image}}" alt="{{product.name}}">
+                    <span class="badge badge-sale" ng-if="product.originalPrice > product.price">
+                        {{(((product.originalPrice - product.price) / product.originalPrice) * 100) | number:0}}% OFF
+                    </span>
+                </a>
+                <div class="product-card-body">
+                    <span class="product-category">{{product.category}}</span>
+                    <a href="#!/product/{{product.id}}" class="product-name">{{product.name}}</a>
+                    <star-rating rating="product.rating" reviews="product.reviewCount"></star-rating>
+                    <div class="product-price">
+                        <span class="price">{{product.price | inr}}</span>
+                        <span class="original-price" ng-if="product.originalPrice > product.price">{{product.originalPrice | inr}}</span>
+                    </div>
+                    <button class="btn btn-primary btn-block" ng-click="addToCart(product)" ng-hide="product.addedToCart">
+                        Add to Cart
+                    </button>
+                    <button class="btn btn-success btn-block" ng-show="product.addedToCart" disabled>
+                        ✓ Added!
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Banner -->
+<section class="section">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-item">
+                <span class="feature-icon">🚚</span>
+                <h4>Free Shipping</h4>
+                <p>On orders above ₹999</p>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">🔄</span>
+                <h4>Easy Returns</h4>
+                <p>7-day return policy</p>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">🔒</span>
+                <h4>Secure Payment</h4>
+                <p>100% secure checkout</p>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">💬</span>
+                <h4>24/7 Support</h4>
+                <p>Dedicated support team</p>
+            </div>
+        </div>
+    </div>
+</section>

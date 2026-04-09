@@ -1,0 +1,59 @@
+<section class="section">
+    <div class="container">
+        <div class="confirmation-page">
+            <div class="confirmation-icon">✓</div>
+            <h1>Order Placed Successfully!</h1>
+            <p class="confirmation-subtitle">Thank you for your purchase. Your order has been confirmed.</p>
+
+            <div class="order-info-card">
+                <div class="order-info-row">
+                    <span>Order ID</span>
+                    <strong>{{order.orderId}}</strong>
+                </div>
+                <div class="order-info-row">
+                    <span>Order Date</span>
+                    <strong>{{orderDate}}</strong>
+                </div>
+                <div class="order-info-row">
+                    <span>Estimated Delivery</span>
+                    <strong>{{estimatedDelivery}}</strong>
+                </div>
+                <div class="order-info-row">
+                    <span>Payment Method</span>
+                    <strong>{{order.shipping.paymentMethod === 'cod' ? 'Cash on Delivery' : 'UPI Payment'}}</strong>
+                </div>
+            </div>
+
+            <!-- Order Items -->
+            <div class="order-items-card">
+                <h3>Order Items</h3>
+                <div class="checkout-item" ng-repeat="item in order.items">
+                    <img ng-src="{{item.image}}" alt="{{item.name}}">
+                    <div class="checkout-item-info">
+                        <span class="checkout-item-name">{{item.name}}</span>
+                        <span class="checkout-item-qty">Qty: {{item.quantity}}</span>
+                    </div>
+                    <span class="checkout-item-price">{{item.price * item.quantity | inr}}</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total Paid</span>
+                    <span>{{order.totals.total | inr}}</span>
+                </div>
+            </div>
+
+            <!-- Shipping Address -->
+            <div class="order-items-card">
+                <h3>Shipping Address</h3>
+                <p class="shipping-address">
+                    {{order.shipping.fullName}}<br>
+                    {{order.shipping.address1}}<br>
+                    <span ng-if="order.shipping.address2">{{order.shipping.address2}}<br></span>
+                    {{order.shipping.city}}, {{order.shipping.state}} - {{order.shipping.pinCode}}<br>
+                    Phone: {{order.shipping.phone}}
+                </p>
+            </div>
+
+            <a href="#!/shop" class="btn btn-primary btn-lg">Continue Shopping</a>
+        </div>
+    </div>
+</section>

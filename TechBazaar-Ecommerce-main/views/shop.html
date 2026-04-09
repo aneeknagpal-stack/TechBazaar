@@ -1,0 +1,52 @@
+<section class="section">
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Shop</h1>
+            <p class="breadcrumb">
+                <a href="#!/">Home</a> / <span>Shop</span>
+                <span ng-if="selectedCategory !== 'All'"> / {{selectedCategory}}</span>
+            </p>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filter-bar">
+            <button class="filter-btn"
+                ng-repeat="cat in categories"
+                ng-class="{'active': selectedCategory === cat}"
+                ng-click="filterByCategory(cat)">
+                {{cat}}
+            </button>
+        </div>
+
+        <!-- Product Count -->
+        <p class="product-count">Showing {{filteredProducts.length}} products</p>
+
+        <!-- Product Grid -->
+        <div class="grid-3">
+            <div class="product-card" ng-repeat="product in filteredProducts">
+                <a href="#!/product/{{product.id}}" class="product-card-image">
+                    <img ng-src="{{product.image}}" alt="{{product.name}}">
+                    <span class="badge badge-sale" ng-if="product.originalPrice > product.price">
+                        {{(((product.originalPrice - product.price) / product.originalPrice) * 100) | number:0}}% OFF
+                    </span>
+                </a>
+                <div class="product-card-body">
+                    <span class="product-category">{{product.category}}</span>
+                    <a href="#!/product/{{product.id}}" class="product-name">{{product.name}}</a>
+                    <star-rating rating="product.rating" reviews="product.reviewCount"></star-rating>
+                    <div class="product-price">
+                        <span class="price">{{product.price | inr}}</span>
+                        <span class="original-price" ng-if="product.originalPrice > product.price">{{product.originalPrice | inr}}</span>
+                    </div>
+                    <button class="btn btn-primary btn-block" ng-click="addToCart(product)" ng-hide="product.addedToCart">
+                        Add to Cart
+                    </button>
+                    <button class="btn btn-success btn-block" ng-show="product.addedToCart" disabled>
+                        ✓ Added!
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

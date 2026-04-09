@@ -1,0 +1,157 @@
+<section class="section">
+    <div class="container">
+        <div class="page-header">
+            <h1>Checkout</h1>
+            <p class="breadcrumb">
+                <a href="#!/">Home</a> / <a href="#!/cart">Cart</a> / <span>Checkout</span>
+            </p>
+        </div>
+
+        <form name="checkoutForm" ng-submit="placeOrder()" novalidate>
+            <div class="checkout-layout">
+                <!-- Shipping Details -->
+                <div class="checkout-form">
+                    <h3>Shipping Details</h3>
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" class="form-control"
+                            ng-model="shipping.fullName" required
+                            ng-class="{'input-error': checkoutForm.fullName.$touched && checkoutForm.fullName.$invalid}">
+                        <span class="error-text" ng-show="checkoutForm.fullName.$touched && checkoutForm.fullName.$error.required">
+                            Full name is required
+                        </span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" class="form-control"
+                                ng-model="shipping.email" required
+                                ng-class="{'input-error': checkoutForm.email.$touched && checkoutForm.email.$invalid}">
+                            <span class="error-text" ng-show="checkoutForm.email.$touched && checkoutForm.email.$error.required">
+                                Email is required
+                            </span>
+                            <span class="error-text" ng-show="checkoutForm.email.$touched && checkoutForm.email.$error.email">
+                                Please enter a valid email
+                            </span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone *</label>
+                            <input type="tel" id="phone" name="phone" class="form-control"
+                                ng-model="shipping.phone" required ng-pattern="/^[6-9]\d{9}$/"
+                                ng-class="{'input-error': checkoutForm.phone.$touched && checkoutForm.phone.$invalid}">
+                            <span class="error-text" ng-show="checkoutForm.phone.$touched && checkoutForm.phone.$error.required">
+                                Phone number is required
+                            </span>
+                            <span class="error-text" ng-show="checkoutForm.phone.$touched && checkoutForm.phone.$error.pattern">
+                                Enter a valid 10-digit mobile number
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address1">Address Line 1 *</label>
+                        <input type="text" id="address1" name="address1" class="form-control"
+                            ng-model="shipping.address1" required
+                            ng-class="{'input-error': checkoutForm.address1.$touched && checkoutForm.address1.$invalid}">
+                        <span class="error-text" ng-show="checkoutForm.address1.$touched && checkoutForm.address1.$error.required">
+                            Address is required
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address2">Address Line 2</label>
+                        <input type="text" id="address2" name="address2" class="form-control"
+                            ng-model="shipping.address2">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input type="text" id="city" name="city" class="form-control"
+                                ng-model="shipping.city" required
+                                ng-class="{'input-error': checkoutForm.city.$touched && checkoutForm.city.$invalid}">
+                            <span class="error-text" ng-show="checkoutForm.city.$touched && checkoutForm.city.$error.required">
+                                City is required
+                            </span>
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State *</label>
+                            <select id="state" name="state" class="form-control"
+                                ng-model="shipping.state" required
+                                ng-class="{'input-error': checkoutForm.state.$touched && checkoutForm.state.$invalid}">
+                                <option value="">Select State</option>
+                                <option ng-repeat="state in indianStates" value="{{state}}">{{state}}</option>
+                            </select>
+                            <span class="error-text" ng-show="checkoutForm.state.$touched && checkoutForm.state.$error.required">
+                                State is required
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group form-group-small">
+                        <label for="pinCode">PIN Code *</label>
+                        <input type="text" id="pinCode" name="pinCode" class="form-control"
+                            ng-model="shipping.pinCode" required ng-pattern="/^\d{6}$/"
+                            ng-class="{'input-error': checkoutForm.pinCode.$touched && checkoutForm.pinCode.$invalid}">
+                        <span class="error-text" ng-show="checkoutForm.pinCode.$touched && checkoutForm.pinCode.$error.required">
+                            PIN code is required
+                        </span>
+                        <span class="error-text" ng-show="checkoutForm.pinCode.$touched && checkoutForm.pinCode.$error.pattern">
+                            Enter a valid 6-digit PIN code
+                        </span>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <h3 class="mt-2">Payment Method</h3>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" ng-model="shipping.paymentMethod" value="cod">
+                            <span class="payment-label">💵 Cash on Delivery</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" ng-model="shipping.paymentMethod" value="upi">
+                            <span class="payment-label">📱 UPI Payment</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+                    <div class="checkout-items">
+                        <div class="checkout-item" ng-repeat="item in cartItems">
+                            <img ng-src="{{item.image}}" alt="{{item.name}}">
+                            <div class="checkout-item-info">
+                                <span class="checkout-item-name">{{item.name}}</span>
+                                <span class="checkout-item-qty">Qty: {{item.quantity}}</span>
+                            </div>
+                            <span class="checkout-item-price">{{item.price * item.quantity | inr}}</span>
+                        </div>
+                    </div>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>{{cartTotal.subtotal | inr}}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>GST (18%)</span>
+                        <span>{{cartTotal.tax | inr}}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span class="free-shipping">FREE</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span>{{cartTotal.total | inr}}</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg"
+                        ng-disabled="checkoutForm.$invalid">
+                        Place Order
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
